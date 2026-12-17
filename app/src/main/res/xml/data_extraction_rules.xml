@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reglas de respaldo y traslado de datos desde Android 12. -->
+<data-extraction-rules>
+    <!-- TíoTec usa las reglas de respaldo predeterminadas. -->
+    <cloud-backup>
+    </cloud-backup>
+</data-extraction-rules>

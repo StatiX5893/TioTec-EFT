@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Manifiesto de debug. Gradle lo combina con el principal al compilar esta variante. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Declara el permiso de red local que la app solicita en Android 17. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+
+    <!-- Usa red_emulador.xml para autorizar HTTP hacia el PC en 10.0.2.2. -->
+    <application android:networkSecurityConfig="@xml/red_emulador" />
+</manifest>

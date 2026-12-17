@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Manifiesto principal. Configura cómo Android abre TíoTec y qué recursos puede usar. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Permite mostrar el recordatorio del plan si el usuario concede el permiso. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Permite que Retrofit consulte los consejos y las API de Spring Boot. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- La cámara y el enfoque son opcionales para instalar la app. -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+
+    <!-- Define el respaldo de datos, el ícono, el nombre y el tema de la app. -->
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_tiotec_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_tiotec_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.TioTecPreventivo">
+
+        <!-- Registra la actividad inicial y ajusta la ventana al aparecer el teclado. -->
+        <activity
+            android:name=".ActividadPrincipal"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+
+            <!-- Hace que Android abra esta actividad al tocar el ícono. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Da a la cámara acceso temporal al archivo donde debe guardar la foto. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+
+            <!-- file_paths.xml limita el acceso a la carpeta interna fotos/. -->
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

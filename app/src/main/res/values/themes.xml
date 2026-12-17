@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tema de la ventana de Android al abrir la app, sin barra de título. -->
+    <style name="Theme.TioTecPreventivo" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

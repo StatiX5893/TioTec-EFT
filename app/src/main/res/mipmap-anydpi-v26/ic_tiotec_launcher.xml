@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Fondo negro del ícono que aparece en el inicio del teléfono. -->
+    <background android:drawable="@android:color/black" />
+    <!-- Imagen de TíoTec que Android coloca encima del fondo. -->
+    <foreground android:drawable="@drawable/ic_tiotec_launcher_art" />
+</adaptive-icon>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- La cámara solo recibe acceso temporal a la foto que se prepara en esta carpeta. -->
+    <files-path
+        name="fotos_dispositivos"
+        path="fotos/" />
+</paths>

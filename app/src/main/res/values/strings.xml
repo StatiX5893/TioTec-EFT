@@ -1,0 +1,4 @@
+<resources>
+    <!-- Nombre de la app que Android muestra junto al ícono. -->
+    <string name="app_name">TioTecPreventivo</string>
+</resources>

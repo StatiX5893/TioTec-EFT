@@ -1,0 +1,21 @@
+<!-- Guarda la configuración que aparece junto al botón Ejecutar. -->
+<component name="ProjectRunConfigurationManager">
+  <!-- Identifica la opción TioTec con MySQL como una configuración de Android. -->
+  <configuration default="false" name="TioTec con MySQL" type="AndroidRunConfigurationType" factoryName="Android App">
+    <!-- Selecciona el módulo de la aplicación. -->
+    <module name="TioTecPreventivo.app" />
+    <!-- Indica la versión del formato de esta configuración. -->
+    <option name="ANDROID_RUN_CONFIGURATION_SCHEMA_VERSION" value="1" />
+    <!-- Instala la app en el emulador o teléfono seleccionado. -->
+    <option name="DEPLOY" value="true" />
+    <!-- Abre la actividad principal, ActividadPrincipal. -->
+    <option name="MODE" value="default_activity" />
+    <!-- Enumera los pasos que se ejecutan antes de abrir la app. -->
+    <method v="2">
+      <!-- Comprueba MySQL e inicia los dos servicios locales si hace falta. -->
+      <option name="Gradle.BeforeRunTask" enabled="true" tasks="iniciarBackendLocal" externalProjectPath="$PROJECT_DIR$" vmOptions="" scriptParameters="" />
+      <!-- Prepara el APK de Android antes de instalarlo. -->
+      <option name="Android.Gradle.BeforeRunTask" enabled="true" />
+    </method>
+  </configuration>
+</component>
