@@ -231,7 +231,7 @@ El APK de depuración se genera normalmente en `app/build/outputs/apk/debug/app-
 | `debug` | Desarrollo y pruebas desde **Run** en Android Studio. | Clave de depuración aplicada por Gradle. |
 | `release` | APK de demostración para la entrega. | Firma creada en Android Studio con el almacén de claves `.jks`. |
 
-En Android Studio, usar **Build → Generate Signed Bundle / APK → APK** y seleccionar la variante `release`. Elegir o crear el almacén de claves en una carpeta personal. Guardar la clave y sus contraseñas fuera del repositorio. Para usar el APK de la entrega, instalar `app-release.apk` en el emulador. La publicación del APK firmado de esta versión está pendiente de verificación. Revisa [Releases](https://github.com/StatiX5893/TioTec-EFT/releases) para ver los archivos que ya estén publicados. El almacén `.jks` se conserva localmente, fuera del repositorio público.
+En Android Studio, usar **Build → Generate Signed Bundle / APK → APK** y seleccionar la variante `release`. Elegir o crear el almacén de claves en una carpeta personal. Guardar la clave y sus contraseñas fuera del repositorio. Para usar el APK de la entrega, instalar `app-release.apk` en el emulador. Descarga el [APK firmado de demostración del 4 de diciembre de 2026](https://github.com/StatiX5893/TioTec-EFT/releases/tag/apk-demostracion-2026-12-04). Se verificó con `apksigner` y su firma APK v2 es válida. El binario corresponde a una compilación anterior al código actualizado en `main`. Para obtener un APK del código actual, compila y firma la variante `release` con el almacén original. El archivo `.jks` queda bajo custodia local del autor, fuera de GitHub y junto a su configuración privada de firma.
 
 El APK firmado tiene el identificador `com.example.tiotecpreventivo.entrega`, por lo que puede instalarse junto a la app de depuración y parte con su propio almacenamiento. Para demostrar el historial sincronizado con MySQL, instalarlo en el emulador de la misma computadora que ejecuta los dos servicios. La evaluación y el plan locales también están disponibles en un dispositivo físico, y los consejos de MockAPI requieren Internet.
 
@@ -397,7 +397,7 @@ Abrir `app/build/reports/coverage/test/debug/index.html` para ver el informe de 
 
 ## Repositorio y planificación
 
-- Historial previo de GitHub: https://github.com/StatiX5893/TioTec-evaluacionfinal/commits/main/
+- Historial previo de GitHub: [commits originales del desarrollo](https://github.com/StatiX5893/TioTec-evaluacionfinal/commits/main/). Los commits identificados pertenecen a StatiX5893.
 - Trello: https://trello.com/b/s5sFOZag/tiotec-preventivo
 
 Los commits y el tablero registran avances reales. Las tareas pendientes no se presentan como funcionalidades terminadas.
