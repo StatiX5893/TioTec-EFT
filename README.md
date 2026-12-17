@@ -27,6 +27,76 @@ Desde el emulador, las API propias se alcanzan en `http://10.0.2.2:8081/` y `htt
 | MockAPI · externa HTTPS | [GET /consejos](https://6b12d077346a7b14ea7568f6.mockapi.io/consejos) | Carga los consejos de la interfaz mediante Retrofit. La URL se configura en `gradle.properties`. |
 
 
+## Pruebas rápidas desde la terminal
+
+Ejecuta los comandos de PowerShell desde la raíz del proyecto, donde está `gradlew.bat`.
+
+### Ejecutar las pruebas unitarias
+
+```powershell
+# Ejecuta todas las pruebas unitarias de la app Android.
+.\gradlew.bat :app:testDebugUnitTest
+
+# Ejecuta solo las pruebas de los formularios.
+.\gradlew.bat :app:testDebugUnitTest --tests "com.example.tiotecpreventivo.ValidacionFormulariosTest"
+
+# Ejecuta las pruebas y genera el informe de cobertura de JaCoCo.
+.\gradlew.bat :app:testDebugUnitTest :app:createDebugUnitTestCoverageReport
+
+# Ejecuta las pruebas de Spring Boot con H2. Requiere Maven en PATH.
+mvn -f backend/evaluation-service/pom.xml test
+mvn -f backend/plan-service/pom.xml test
+```
+
+Abre `app/build/reports/tests/testDebugUnitTest/index.html` para ver el resultado de JUnit. Si ejecutaste solo la clase de formularios, vuelve a ejecutar todas las pruebas para ver el informe completo.
+
+### Hacer un GET a las API desde Windows
+
+Con MySQL configurado, arranca los servicios. Desde el PC se usa `127.0.0.1`. Desde el emulador Android, la app usa `10.0.2.2`.
+
+```powershell
+.\gradlew.bat iniciarBackendLocal
+
+# Historial de evaluaciones que consume la app.
+curl.exe -fsS "http://127.0.0.1:8081/api/evaluations/mobile"
+
+# Lista general del servicio de planes. También sirve para comprobar el puerto 8082.
+curl.exe -fsS "http://127.0.0.1:8082/api/plans"
+
+# Consejos de la API externa.
+curl.exe -fsS "https://6b12d077346a7b14ea7568f6.mockapi.io/consejos"
+```
+
+Para consultar el plan de una evaluación en particular, copia su campo `id` desde el GET del historial. Esa evaluación debe tener un plan sincronizado.
+
+```powershell
+$idEvaluacion = Read-Host "Pega el UUID de la evaluación"
+curl.exe -fsS "http://127.0.0.1:8082/api/plans/mobile/$idEvaluacion"
+```
+
+### Consultar MySQL desde la terminal
+
+`GET` es una petición HTTP que recibe Spring Boot. En MySQL se usa `SELECT` para leer los registros directamente. Conéctate con el cliente de MySQL y escribe la contraseña de `tiotec_app` cuando te la pida.
+
+```powershell
+mysql -h localhost -P 3306 -u tiotec_app -p
+```
+
+Si PowerShell indica que `mysql` no está en el PATH y usas la instalación habitual de MySQL Server 8.4 en Windows:
+
+```powershell
+& "C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe" -h localhost -P 3306 -u tiotec_app -p
+```
+
+Cuando aparezca `mysql>`, ejecuta estas consultas. También puedes pegar solo este bloque SQL en MySQL Workbench. Las vistas se preparan al arrancar los servicios.
+
+```sql
+SELECT * FROM tiotec_evaluaciones.vista_evaluaciones LIMIT 10;
+SELECT * FROM tiotec_plan.vista_plan_preventivo LIMIT 10;
+```
+
+Para comprobar la integración, guarda y sincroniza una evaluación ficticia en TíoTec. Consulta el historial con el GET de `8081` y después vuelve a ejecutar el primer `SELECT` para comprobar el registro en MySQL. Para salir del cliente de MySQL, escribe `exit;`.
+
 ## Guía rápida para encontrar el código
 
 Los paquetes Android están bajo `app/src/main/java/com/example/tiotecpreventivo/`. En Android Studio puedes usar la vista **Android** para estudiar la app y **Proyecto** para ver también los microservicios.
