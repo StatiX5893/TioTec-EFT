@@ -13,6 +13,61 @@ Aplicación académica Android de evaluación y orientación preventiva en segur
 | Microservicio del plan preventivo | [plan-service](backend/plan-service/) |
 | Configuración y datos ficticios para MySQL | [backend/mysql](backend/mysql/) |
 
+## Inicio de sesión, cuentas y roles
+
+Al abrir TíoTec, inicia sesión, regístrate o recupera el acceso con tu código de respaldo. Tras iniciar sesión se abre el menú principal. En **Mi cuenta** puedes editar tu nombre, generar un código de recuperación y cerrar sesión. El código de respaldo es de un solo uso. Al restablecer la contraseña se revocan las sesiones anteriores.
+
+| Rol | Funciones |
+| --- | --- |
+| Usuario | Editar su perfil, leer el aviso y gestionar su código de respaldo. |
+| Supervisor | Consultar el total de cuentas y evaluaciones. |
+| Editor | Publicar y actualizar el aviso preventivo. |
+| Administrador | Consultar el resumen, publicar avisos y asignar roles a las cuentas. |
+
+El registro crea cuentas con rol **Usuario**. Spring Boot comprueba los permisos en las rutas protegidas. El historial y el plan de demostración todavía son compartidos entre las cuentas. Las cuentas se guardan en `tiotec_evaluaciones.tiotec_cuenta`.
+
+### Preparar las cuentas en un equipo local
+
+El mismo servicio de Evaluaciones escucha en el puerto `8081`. Si sigue en ejecución una versión anterior, detén esa instancia antes de iniciar la configuración nueva. Puedes registrar una cuenta desde Android sin configurar usuarios de demostración.
+
+Para probar los cuatro roles en el entorno local, desde PowerShell inicia el backend con una clave de demostración elegida por ti:
+
+```powershell
+$claveDemo = Read-Host 'Clave local de demostración' -AsSecureString
+try {
+    $env:TIOTEC_DEMO_PASSWORD = [pscredential]::new('tiotec-demo', $claveDemo).GetNetworkCredential().Password
+    .\gradlew.bat iniciarBackendLocal
+} finally {
+    Remove-Item Env:TIOTEC_DEMO_PASSWORD -ErrorAction SilentlyContinue
+    $claveDemo.Dispose()
+}
+```
+
+En un arranque local, el servicio puede crear `admin@tiotec.cl`, `supervisor@tiotec.cl`, `editor@tiotec.cl` y `usuario@tiotec.cl`. El arranque conserva las cuentas que ya existan. La clave se introduce en cada equipo y se guarda en MySQL como hash. Para crear únicamente un administrador con clave propia, configura `TIOTEC_ADMIN_EMAIL` y `TIOTEC_ADMIN_PASSWORD` antes del primer inicio del servicio.
+
+### Probar cuentas desde Postman o PowerShell
+
+| Método y ruta en `http://127.0.0.1:8081` | Acción |
+| --- | --- |
+| `GET /api/cuentas/estado` | Comprueba que la versión del backend con cuentas está disponible. |
+| `POST /api/cuentas/registro` | Crea una cuenta con `correo`, `nombre` y `clave`. |
+| `POST /api/cuentas/sesiones` | Inicia sesión con `correo` y `clave`. Devuelve el token. |
+| `POST /api/cuentas/recuperacion` | Restablece la contraseña con `correo`, `codigo` y `clave`. |
+| `PUT /api/cuentas/mi-perfil` | Cambia el `nombre` de la cuenta actual. Requiere Bearer Token. |
+| `GET /api/cuentas` | Lista cuentas e IDs. Requiere token de administrador. |
+| `PUT /api/cuentas/{id}/rol` | Asigna un rol. Envía, por ejemplo, `{"rol":"SUPERVISOR"}` con el token de administrador. |
+| `DELETE /api/cuentas/sesiones/actual` | Cierra la sesión del token enviado. |
+
+En MySQL Workbench puedes comprobar el resultado con:
+
+```sql
+SELECT id, nombre, correo, rol
+FROM tiotec_evaluaciones.tiotec_cuenta
+ORDER BY rol, correo;
+```
+
+Las pruebas de cuentas están en `backend/evaluation-service/src/test/java/cl/tiotec/evaluations/cuentas/ServicioCuentasTest.java`. El APK de demostración anterior enlazado en Releases no incluye esta actualización.
+
 ## Endpoints usados por TíoTec
 
 Desde el emulador, las API propias se alcanzan en `http://10.0.2.2:8081/` y `http://10.0.2.2:8082/`. Spring Boot se conecta a MySQL por el puerto local `3306`.
@@ -462,7 +517,7 @@ Abrir `app/build/reports/coverage/test/debug/index.html` para ver el informe de 
 - La pantalla del plan muestra el plan activo. El historial conserva el progreso por evaluación en el dispositivo.
 - La foto no está integrada al historial ni a un catálogo persistente de dispositivos.
 - El cuestionario usa un error general; no todas las validaciones tienen iconos por campo.
-- Roles de administración y supervisión de contenidos no implementados.
+- Las evaluaciones y el plan corresponden al flujo compartido de demostración. El historial aún no se separa por cuenta.
 - Pendiente ampliar pruebas, manejo de fallos y accesibilidad.
 
 ## Repositorio y planificación

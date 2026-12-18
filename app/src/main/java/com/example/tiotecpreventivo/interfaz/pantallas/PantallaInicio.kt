@@ -16,7 +16,8 @@ fun PantallaInicio(
     onComenzar: () -> Unit,
     onVerPlan: () -> Unit,
     onVerHistorial: () -> Unit,
-    onVerConsejos: () -> Unit
+    onVerConsejos: () -> Unit,
+    onCuenta: () -> Unit
 ) {
     Scaffold { innerPadding ->
         Column(
@@ -66,6 +67,10 @@ fun PantallaInicio(
                 Text("Ver historial")
             }
 
+            OutlinedButton(onClick = onCuenta, modifier = Modifier.fillMaxWidth()) {
+                Text("Mi cuenta")
+            }
+
             OutlinedButton(onClick = onVerConsejos, modifier = Modifier.fillMaxWidth()) {
                 Text("Consejos preventivos")
             }
@@ -82,7 +87,8 @@ private fun VistaPreviaInicio() {
             onComenzar = {},
             onVerPlan = {},
             onVerHistorial = {},
-            onVerConsejos = {}
+            onVerConsejos = {},
+            onCuenta = {}
         )
     }
 }

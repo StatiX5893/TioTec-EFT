@@ -7,6 +7,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.tiotecpreventivo.interfaz.pantallas.PantallaConsejos
+import com.example.tiotecpreventivo.interfaz.pantallas.PantallaCuenta
 import com.example.tiotecpreventivo.interfaz.pantallas.PantallaDispositivo
 import com.example.tiotecpreventivo.interfaz.pantallas.PantallaEvaluacion
 import com.example.tiotecpreventivo.interfaz.pantallas.PantallaHistorial
@@ -15,6 +16,7 @@ import com.example.tiotecpreventivo.interfaz.pantallas.PantallaPerfil
 import com.example.tiotecpreventivo.interfaz.pantallas.PantallaPlan
 import com.example.tiotecpreventivo.interfaz.pantallas.PantallaResultado
 import com.example.tiotecpreventivo.viewmodel.ConsejosViewModel
+import com.example.tiotecpreventivo.viewmodel.CuentaViewModel
 import com.example.tiotecpreventivo.viewmodel.DispositivoViewModel
 import com.example.tiotecpreventivo.viewmodel.EvaluacionViewModel
 import com.example.tiotecpreventivo.viewmodel.HistorialViewModel
@@ -28,7 +30,8 @@ fun NavegacionApp(
     evaluacionViewModel: EvaluacionViewModel,
     planViewModel: PlanViewModel,
     historialViewModel: HistorialViewModel,
-    consejosViewModel: ConsejosViewModel
+    consejosViewModel: ConsejosViewModel,
+    cuentaViewModel: CuentaViewModel
 ) {
     // Recuerda qué pantalla está abierta y a cuáles se puede volver.
     val navController = rememberNavController()
@@ -43,8 +46,13 @@ fun NavegacionApp(
                 onComenzar = { navController.navigate("perfil") },
                 onVerPlan = { navController.navigate("plan") },
                 onVerHistorial = { navController.navigate("historial") },
-                onVerConsejos = { navController.navigate("consejos") }
+                onVerConsejos = { navController.navigate("consejos") },
+                onCuenta = { navController.navigate("cuenta") }
             )
+        }
+
+        composable("cuenta") {
+            PantallaCuenta(cuentaViewModel, onVolver = { navController.popBackStack() })
         }
 
         composable("consejos") {

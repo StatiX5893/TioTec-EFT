@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $local = Join-Path $PSScriptRoot '.local'
 $servicios = @(
     @{ Nombre = 'plan-service'; Puerto = 8082; Ruta = '/api/plans'; Clave = $env:TIOTEC_PLAN_DB_PASSWORD }
-    @{ Nombre = 'evaluation-service'; Puerto = 8081; Ruta = '/api/evaluations/mobile'; Clave = $env:TIOTEC_DB_PASSWORD }
+    @{ Nombre = 'evaluation-service'; Puerto = 8081; Ruta = '/api/cuentas/estado'; Clave = $env:TIOTEC_DB_PASSWORD }
 )
 
 function Test-Puerto($Puerto) {
@@ -70,7 +70,7 @@ try {
     foreach ($servicio in $pendientes) {
         if (Test-Servicio $servicio) { continue }
         if (Test-Puerto $servicio.Puerto) {
-            throw "El puerto $($servicio.Puerto) esta ocupado y la API de TioTec no responde."
+            throw "El puerto $($servicio.Puerto) esta ocupado. Deten la version anterior de ese servicio y vuelve a ejecutar la configuracion."
         }
         $clave = $servicio.Clave
         if (-not $clave) { $clave = $claveLocal }
